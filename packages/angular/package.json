@@ -1,0 +1,58 @@
+{
+  "name": "@device-inspector/angular",
+  "version": "0.1.0",
+  "description": "Angular providers and signal-based injection helpers for device-inspector (SSR-safe, decorator-free).",
+  "keywords": [
+    "angular",
+    "signals",
+    "device-detection",
+    "user-agent",
+    "ssr",
+    "device-inspector"
+  ],
+  "license": "MIT",
+  "author": "Haxnaat <hasnat.adil.1994@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Haxnaat/device-inspector.git",
+    "directory": "packages/angular"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:exports": "publint && attw --pack . --profile esm-only"
+  },
+  "dependencies": {
+    "device-inspector": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=16"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://github.com/Haxnaat/device-inspector#readme",
+  "bugs": {
+    "url": "https://github.com/Haxnaat/device-inspector/issues"
+  }
+}

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>device-inspector — vanilla example</title>
+    <style>
+      body { font: 15px/1.5 system-ui, sans-serif; margin: 2rem; max-width: 52rem; }
+      dt { font-weight: 600; } dd { margin: 0 0 .5rem; }
+      .inferred { color: #b45309; } .unknown, .unavailable { color: #6b7280; }
+      pre { background: #f3f4f6; padding: 1rem; overflow: auto; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>Your device</h1>
+    <dl id="summary"></dl>
+    <button id="hints">Request detailed Client Hints</button>
+    <h2>Full result</h2>
+    <pre id="json"></pre>
+
+    <!--
+      Serve the repository root (e.g. `npx serve .`) after `npm run build`, then open
+      /examples/vanilla/. In a real project: `import { detectDevice } from 'device-inspector'`.
+    -->
+    <script type="module">
+      import { detectDevice, detectDeviceAsync } from '../../packages/core/dist/index.js';
+
+      function row(label, value, status) {
+        return `<dt>${label}</dt><dd class="${status}">${value ?? '—'} <small>(${status})</small></dd>`;
+      }
+
+      function render(device) {
+        document.getElementById('summary').innerHTML = [
+          row('Type', device.type, device.device.status),
+          row('Vendor / model', [device.device.vendor, device.device.model].filter(Boolean).join(' ') || null, device.device.status),
+          row('Browser', [device.browser.name, device.browser.version].filter(Boolean).join(' ') || null, device.browser.status),
+          row('Engine', device.browser.engine, device.browser.status),
+          row('OS', [device.os.name, device.os.version].filter(Boolean).join(' ') || null, device.os.status),
+          row('Screen', device.screen.width && `${device.screen.width}×${device.screen.height} @${device.screen.pixelRatio}x, ${device.screen.orientation}`, device.screen.status),
+          row('Touch', String(device.capabilities.touch), 'detected'),
+          row('Confidence', device.detection.confidence, 'detected'),
+          row('Sources', device.detection.sources.join(', '), 'detected'),
+        ].join('');
+        document.getElementById('json').textContent = JSON.stringify(device, null, 2);
+      }
+
+      render(detectDevice());
+      addEventListener('resize', () => render(detectDevice()));
+      document.getElementById('hints').addEventListener('click', async () => render(await detectDeviceAsync()));
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "name": "device-inspector-monorepo",
+  "private": true,
+  "type": "module",
+  "description": "Monorepo for device-inspector and its framework integrations",
+  "license": "MIT",
+  "workspaces": [
+    "packages/core",
+    "packages/react",
+    "packages/vue",
+    "packages/angular"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "npm run build -w device-inspector && npm run build -w @device-inspector/react -w @device-inspector/vue -w @device-inspector/angular",
+    "test": "npm run test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "check:exports": "npm run check:exports --workspaces --if-present",
+    "bench": "npm run bench -w device-inspector",
+    "size": "npm run size -w device-inspector",
+    "pack:dry": "npm pack --dry-run --workspaces"
+  },
+  "devDependencies": {
+    "@angular/core": "^21.2.27",
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@eslint/js": "^10.0.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/coverage-v8": "^5.1.2",
+    "@vue/test-utils": "^2.6.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.16.0",
+    "happy-dom": "^21.0.4",
+    "publint": "^0.3.25",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "rxjs": "^7.8.2",
+    "tsup": "^9.0.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "vue": "^3.5.47"
+  }
+}
